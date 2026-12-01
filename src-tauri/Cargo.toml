@@ -1,0 +1,32 @@
+[package]
+name = "appinspector"
+version = "0.1.0"
+description = "Local-first static Android package analysis"
+authors = ["AppInspector"]
+edition = "2021"
+
+[lib]
+name = "appinspector_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+hex = "0.4"
+walkdir = "2"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4"] }
+regex = "1"
+goblin = "0.10"
+
+[dev-dependencies]
+tempfile = "3"

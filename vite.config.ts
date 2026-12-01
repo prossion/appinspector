@@ -1,0 +1,3 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+export default defineConfig({plugins:[react()],clearScreen:false,server:{host:'127.0.0.1',port:1420,strictPort:true,hmr:{host:'127.0.0.1'}},optimizeDeps:{noDiscovery:true,include:['react','react/jsx-runtime','react/jsx-dev-runtime','react-dom','react-dom/client','@tanstack/react-query','zustand','lucide-react','@tauri-apps/api/core','@tauri-apps/api/event','@tauri-apps/api/webviewWindow','@tauri-apps/plugin-dialog'],exclude:['@monaco-editor/react','monaco-editor']},build:{rollupOptions:{output:{manualChunks(id){if(id.includes('/monaco-editor/'))return 'monaco'}}}},envPrefix:['VITE_','TAURI_']});
